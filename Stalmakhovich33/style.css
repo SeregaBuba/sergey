@@ -1,0 +1,209 @@
+/* ===== СБРОС ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #bddaee;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+/* ===== HEADER (Flexbox) ===== */
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #2c3e50;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+.nav-menu a {
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #2563eb;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #2c3e50;
+  transition: color 0.3s ease;
+}
+
+/* Hover для меню */
+.nav-menu a:hover {
+  color: #3498db;
+}
+
+/* ===== СТАТЬИ (Flexbox) ===== */
+.articles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+article {
+  background: #fff;
+  flex: 1 1 calc(25% - 20px);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+article h2 {
+  margin: 15px 0 10px;
+}
+
+article p {
+  margin-bottom: 10px;
+}
+
+/* Обертка для анимации изображения */
+.img-wrapper {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.img-wrapper img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Увеличение изображения */
+.img-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+/* ===== КНОПКА ===== */
+.btn {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #3498db;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover кнопки */
+.btn:hover {
+  background-color: #2c80b4;
+}
+
+/* ===== FOOTER (Flexbox) ===== */
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.social {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+header {
+  background-color: #f0f9ff; /* светлый фон */
+}
+
+.logo a {
+  color: #0f2561; /* синий логотип */
+  font-weight: bold;
+}
+
+.nav-menu a {
+  color: #000000; /* темно-серый текст */
+  font-weight: 500;
+}
+
+.nav-menu a:hover {
+  color: #002c8b; /* синий при наведении */
+}
+
+.social img {
+  width: 24px;
+  height: 24px;
+}
+header {
+  background-color: #2c80b4;
+}
+
+footer hr {
+  margin-top: 160px;
+  margin-bottom: 20px;
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+  article {
+      flex: 1 1 calc(50% - 20px);
+  }
+}
+
+/* Мобильные */
+@media (max-width: 768px) {
+
+  .header-flex {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+  }
+
+  .nav-menu {
+      flex-direction: column;
+      gap: 10px;
+  }
+
+  article {
+      flex: 1 1 100%;
+  }
+
+  .footer-flex {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+  }
+}
